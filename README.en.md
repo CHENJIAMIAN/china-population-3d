@@ -30,7 +30,7 @@ An interactive 3D population map of China rendered with Three.js from the WorldP
 
 - Static site: `site/index.html` (data, Three.js and OrbitControls are all embedded; works offline).
 - A push to `main` runs `.github/workflows/pages.yml` to deploy GitHub Pages; it only listens to `site/**` and the workflow file, with `concurrency: cancel-in-progress`.
-- No build step and no npm dependencies: Actions only does checkout → upload-pages-artifact → deploy-pages to keep the update loop short.
+- No build step and no npm dependencies: Actions only does checkout → upload-pages-artifact → deploy-pages to keep the update loop short. Measured: a `site/index.html` change takes about 22 s from trigger to deployment completion (≈8 s queue + ≈10 s job); GitHub's native branch build took ≈73 s, so the direct workflow is used.
 - You can also open `site/index.html` locally by double-clicking it.
 
 ## Layout

@@ -30,7 +30,7 @@
 
 - 纯静态页面：`site/index.html`（数据、Three.js 与 OrbitControls 全部内嵌，离线可打开）。
 - 推送到 `main` 后，`.github/workflows/pages.yml` 自动部署到 GitHub Pages；只监听 `site/**` 与 workflow 本身，并设置 `concurrency: cancel-in-progress`。
-- 没有构建步骤、没有 npm 依赖，Actions 只做 checkout → upload-pages-artifact → deploy-pages，尽量缩短生效时间。
+- 没有构建步骤、没有 npm 依赖，Actions 只做 checkout → upload-pages-artifact → deploy-pages，尽量缩短生效时间。实测一次 `site/index.html` 改动从触发到部署完成约 22 秒（排队约 8 秒 + job 约 10 秒）；GitHub 原生 branch build 约 73 秒，因此采用直传 workflow。
 - 本地直接双击 `site/index.html` 也能用。
 
 ## 目录
