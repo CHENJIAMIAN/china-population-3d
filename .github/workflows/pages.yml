@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, Windows, X64, dsh-local]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
       name: github-pages
