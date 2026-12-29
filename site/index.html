@@ -1235,7 +1235,7 @@ function updateLabels(){
   const ui=[]; for(const s of ['header','controls','provinceBox','legend','footnote','hintbar']){ const e=document.getElementById(s)||document.querySelector(s); if(e){ const b=e.getBoundingClientRect(); ui.push({x:b.left-4,y:b.top-4,w:b.width+8,h:b.height+8}); } }
   const placedRects=[];
   for (const it of cityLabelItems){
-    const show=showCities && (activeProv>=0 ? it.provIdx===activeProv : (it.rank<=10 || (view.dist<6000 && it.rank<=20) || (view.dist<3500)));
+    const show=showCities && (activeProv>=0 ? it.provIdx===activeProv : (view.dist<12000 && (it.rank<=10 || (view.dist<6000 && it.rank<=20) || (view.dist<3500 && it.rank<=30))));
     if(!show){ it.el.style.display='none'; it.dot.style.display='none'; it.line.style.display='none'; continue; }
     _pv.set(it.x,it.y*heightScale,it.z).project(camera);
     const sx=(_pv.x*.5+.5)*window.innerWidth, sy=(-_pv.y*.5+.5)*window.innerHeight;
@@ -1243,13 +1243,14 @@ function updateLabels(){
     it.el.style.display='block';
     const w=it.el.offsetWidth, h=it.el.offsetHeight;
     const cands=[[sx-w/2,sy-h-16],[sx-w/2,sy+18],[sx+14,sy-h/2],[sx-w-14,sy-h/2],[sx+10,sy-h-12],[sx-w-10,sy-h-12],[sx+10,sy+12],[sx-w-10,sy+12],[sx-w/2,sy-h-50],[sx-w/2,sy+50],[sx-w-30,sy-h/2],[sx+30,sy-h/2]];
+    for(const rr of [70,110,160,220,300,400,520,650,850,1100]) for(let ai=0; ai<16; ai++){ const aa=ai*Math.PI/8; cands.push([sx-w/2+Math.cos(aa)*rr, sy-h/2+Math.sin(aa)*rr]); }
     let best=0, bpen=1e12;
     for(let ci=0; ci<cands.length; ci++){
       const l=cands[ci][0], t=cands[ci][1]; let pen=ci*2;
       if(l<4||t<4||l+w>window.innerWidth-4||t+h>window.innerHeight-4) pen+=1e7;
-      const rr={x:l,y:t,w:w,h:h};
+      const rr={x:l-2,y:t-2,w:w+4,h:h+4};
       for(const oo of ui) if(rectHit(rr,oo)) pen+=1e6;
-      for(let oi=0; oi<placedRects.length; oi++) if(rectHit(rr,placedRects[oi])) { const o=placedRects[oi]; pen += (Math.min(l+w,o.x+o.w)-Math.max(l,o.x))*(Math.min(t+h,o.y+o.h)-Math.max(t,o.y)); }
+      for(let oi=0; oi<placedRects.length; oi++) if(rectHit(rr,placedRects[oi])) { const o=placedRects[oi]; pen += (Math.min(rr.x+rr.w,o.x+o.w)-Math.max(rr.x,o.x))*(Math.min(rr.y+rr.h,o.y+o.h)-Math.max(rr.y,o.y)); }
       if(pen<bpen){ bpen=pen; best=ci; }
     }
     const bl=cands[best][0], bt=cands[best][1]; placedRects.push({x:bl,y:bt,w:w,h:h});
@@ -1258,7 +1259,7 @@ function updateLabels(){
     const ldx=bl+w/2-sx, ldy=bt+h/2-sy; it.line.style.display='block'; it.line.style.width=Math.hypot(ldx,ldy).toFixed(1)+'px'; it.line.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px) rotate('+Math.atan2(ldy,ldx).toFixed(4)+'rad)';
   }
   for (const it of provLabelItems){
-    const showProv = showAdmin && (activeProv>=0 ? it.short===DATA.provinceList[activeProv].short : (it.always || view.dist<4000));
+    const showProv = showAdmin && (activeProv>=0 ? it.short===DATA.provinceList[activeProv].short : (view.dist<12000 && (it.always || view.dist<2500)));
     if(!showProv){ it.el.style.display='none'; continue; }
     _pv.set(it.x,it.baseH*heightScale+120,it.z).project(camera);
     const sx=(_pv.x*.5+.5)*window.innerWidth, sy=(-_pv.y*.5+.5)*window.innerHeight;

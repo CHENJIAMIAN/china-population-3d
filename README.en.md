@@ -13,7 +13,7 @@ An interactive 3D population map of China rendered with Three.js from the WorldP
 - **Full 360° viewing**: Three.js `OrbitControls`; unlimited horizontal orbit, polar angle 0–180°; double-click any terrain point to set the orbit center there.
 - **Native mouse / touch gestures**: left-drag rotate, right-drag pan, wheel zoom; touch: one-finger rotate, two-finger pinch zoom and two-finger drag pan.
 - **Detailed mesh**: block5 grid (~4.6 km spacing), 558,853 vertices and 1,108,230 triangles, with a bottom cap and vertical boundary skirts so side views stay closed.
-- **Cities and population**: top 10 cities with 2020 resident population by default; top 20 and all cities appear as you zoom in. Each label has a leader line to its peak anchor.
+- **Cities and population**: top 10 cities with 2020 resident population by default; top 20 and then top 30 appear as you zoom in (labels auto-hide at far zoom to avoid clutter). Each label has a leader line to its peak anchor.
 - **Administrative boundaries**: province and prefecture boundaries drawn flat on the ground; toggleable; province view shows only that province's boundaries with an auto-fitted camera.
 - **Province view**: pick any province from the top-right selector to see its population, city count, and all city population labels; select 全国 to return.
 - **Taiwan data**: WorldPop 2020 Taiwan 1 km raster, 22 county/city boundaries and population labels; population uses 23,561,236 year-end 2020 registered residents (Ministry of the Interior, R.O.C.).
@@ -43,3 +43,4 @@ An interactive 3D population map of China rendered with Three.js from the WorldP
 ## License
 
 Page code MIT. WorldPop data CC BY 4.0; DataV boundaries and population data follow their original terms.
+
